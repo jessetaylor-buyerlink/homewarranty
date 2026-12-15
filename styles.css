@@ -420,3 +420,39 @@ body::before {
 .hero .field-error[hidden] { display: none; }
 .hero .trust-row { border-top-color: rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .85); }
 .hero .trust-row strong { color: #fff; }
+
+/* ---------- Match screen: featured provider layout ---------- */
+
+.match { text-align: center; }
+.match .lede { margin-left: auto; margin-right: auto; }
+
+.match-logo {
+  margin: .25rem 0 1.5rem;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.match-logo img {
+  display: block;
+  width: min(260px, 70%);
+  height: auto;
+  margin: 0 auto;
+}
+
+.match h1 .match-name { display: block; font-size: 1em; color: var(--brand); }
+
+.match .btn-call { justify-content: center; }
+
+.match .match-panel {
+  margin: 1.75rem 0 0;
+  text-align: left;
+}
+.match .match-panel .match-label { margin: 0 0 .8rem; }
+
+.disclosure {
+  margin: 1.25rem 0 0;
+  font-size: .78rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}

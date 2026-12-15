@@ -3,19 +3,22 @@
 // ---------------------------------------------------------------------------
 const CONFIG = {
   brand: "Get Home Warranty Plans",
-  phone: "+18335361239",            // dialed by the call buttons (placeholder)
+  phone: "+18335361239",            // dialed by the call buttons
   phoneDisplay: "(833) 536-1239",   // shown on the page
-  callHours: "Open today until 9pm ET · No obligation",
+  callNote: "Free quote · No obligation",
   checkingStepMs: 1100,             // time spent on each line of the checking screen
   match: {
-    name: "Top-Rated Provider",     // placeholder until real matching exists
-    rating: "4.8 / 5 homeowner rating",
+    name: "Cinch Home Services",
+    logo: "images/cinch-logo.svg",
+    // Shown under "What to expect when you call" — keep these to things we can stand behind.
     points: [
-      "Covers major appliances and home systems",
-      "Plans starting around $1 a day",
-      "24/7 claims with a local technician network",
+      "A free, no-obligation quote for your home",
+      "Plan options explained by a specialist",
+      "Answers to your coverage questions before you decide",
     ],
   },
+  disclosure:
+    "Get Home Warranty Plans is an independent service, not a warranty provider. We may be compensated when you call a provider we feature.",
 };
 
 // ---------------------------------------------------------------------------
@@ -41,9 +44,12 @@ function applyConfig() {
     el.href = `tel:${CONFIG.phone}`;
     el.setAttribute("aria-label", `Call ${CONFIG.phoneDisplay}`);
   });
-  document.querySelector("[data-call-hours]").textContent = CONFIG.callHours;
+  document.querySelector("[data-call-note]").textContent = CONFIG.callNote;
+  document.querySelector("[data-disclosure]").textContent = CONFIG.disclosure;
   document.querySelector("[data-match-name]").textContent = CONFIG.match.name;
-  document.querySelector("[data-match-rating]").textContent = `★ ${CONFIG.match.rating}`;
+  const logo = document.querySelector("[data-match-logo]");
+  logo.src = CONFIG.match.logo;
+  logo.alt = `${CONFIG.match.name} logo`;
   const points = document.querySelector("[data-match-points]");
   points.replaceChildren(
     ...CONFIG.match.points.map((text) => {

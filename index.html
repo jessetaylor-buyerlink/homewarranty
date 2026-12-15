@@ -71,21 +71,15 @@
       <div class="card match">
         <p class="badge">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Best match found
+          Best match for <span data-zip></span>
         </p>
-        <h1 id="match-title" tabindex="-1">We found your best match for <span data-zip></span></h1>
-        <p class="lede">Call now to get your personalized quote. A specialist is standing by to walk you through your plan options.</p>
 
-        <div class="match-panel">
-          <div class="match-head">
-            <div>
-              <p class="match-label">Your match</p>
-              <p class="match-name" data-match-name></p>
-            </div>
-            <p class="match-rating" data-match-rating></p>
-          </div>
-          <ul class="match-points" data-match-points></ul>
+        <div class="match-logo">
+          <img data-match-logo src="" alt="" width="602" height="218">
         </div>
+
+        <h1 id="match-title" tabindex="-1">Your best match is <span class="match-name" data-match-name></span></h1>
+        <p class="lede">Call now for your free quote. It only takes a few minutes to find out what a plan would cost for your home.</p>
 
         <a class="btn btn-call" data-call-link href="#">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z" fill="currentColor"/></svg>
@@ -94,7 +88,14 @@
             <span class="btn-call-number" data-phone-display></span>
           </span>
         </a>
-        <p class="call-note" data-call-hours></p>
+        <p class="call-note" data-call-note></p>
+
+        <div class="match-panel">
+          <p class="match-label">What to expect when you call</p>
+          <ul class="match-points" data-match-points></ul>
+        </div>
+
+        <p class="disclosure" data-disclosure></p>
 
         <button type="button" class="link-btn" id="restart">Check a different ZIP code</button>
       </div>
