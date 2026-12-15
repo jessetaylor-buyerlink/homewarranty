@@ -3,8 +3,8 @@
 // ---------------------------------------------------------------------------
 const CONFIG = {
   brand: "Get Home Warranty Plans",
-  phone: "+18005550199",            // dialed by the call buttons (placeholder)
-  phoneDisplay: "(800) 555-0199",   // shown on the page
+  phone: "+18335361239",            // dialed by the call buttons (placeholder)
+  phoneDisplay: "(833) 536-1239",   // shown on the page
   callHours: "Open today until 9pm ET · No obligation",
   checkingStepMs: 1100,             // time spent on each line of the checking screen
   match: {
