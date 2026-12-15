@@ -2,7 +2,7 @@
 // Prototype settings — everything the team is likely to want to change.
 // ---------------------------------------------------------------------------
 const CONFIG = {
-  brand: "HomeWarranty Match",
+  brand: "Get Home Warranty Plans",
   phone: "+18005550199",            // dialed by the call buttons (placeholder)
   phoneDisplay: "(800) 555-0199",   // shown on the page
   callHours: "Open today until 9pm ET · No obligation",
