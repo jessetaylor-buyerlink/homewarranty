@@ -7,8 +7,8 @@
   --brand: #14614a;
   --brand-dark: #0d4534;
   --brand-tint: #e3f0ea;
-  --accent: #f2a33a;
-  --accent-dark: #d98718;
+  --accent: #1a56db;
+  --accent-dark: #1444b0;
   --error: #b3261e;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(18, 38, 31, .06), 0 12px 32px rgba(18, 38, 31, .08);
@@ -348,12 +348,12 @@ main {
 .btn-call {
   width: 100%;
   padding: 1rem 1.25rem;
-  color: var(--ink);
+  color: #fff;
   background: var(--accent);
-  box-shadow: 0 6px 18px rgba(217, 135, 24, .35);
+  box-shadow: 0 6px 18px rgba(26, 86, 219, .35);
   text-align: left;
 }
-.btn-call:hover { background: #f5b055; }
+.btn-call:hover { background: var(--accent-dark); }
 .btn-call svg { width: 34px; height: 34px; flex: none; }
 .btn-call-label { display: block; font-size: .95rem; font-weight: 600; }
 .btn-call-number { display: block; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.1; letter-spacing: -.01em; }
@@ -392,24 +392,24 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(9, 26, 21, .78) 0%, rgba(9, 26, 21, .62) 55%, rgba(9, 26, 21, .5) 100%),
+    linear-gradient(180deg, rgba(9, 26, 21, .55) 0%, rgba(9, 26, 21, .45) 55%, rgba(9, 26, 21, .32) 100%),
     url("images/exterior1.webp") 70% center / cover no-repeat;
 }
 
 .brand { color: #fff; }
-.brand-mark { color: var(--accent); }
+.brand-mark { color: #fff; }
 .header-call { border-color: transparent; }
 
 .hero { text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
 .hero h1 { color: #fff; }
-.hero .eyebrow { color: #f7c57c; }
+.hero .eyebrow { color: #d6e4ff; }
 .hero .lede { color: rgba(255, 255, 255, .9); }
 .hero .zip-form label { color: #fff; }
 .hero .zip-row input { border-color: transparent; }
-.hero .zip-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(242, 163, 58, .35); }
+.hero .zip-row input:focus { border-color: #8db4ff; box-shadow: 0 0 0 4px rgba(26, 86, 219, .45); }
 .hero .zip-row input[aria-invalid="true"] { border-color: #ff8a80; }
-.hero .btn-primary { background: var(--accent); color: var(--ink); text-shadow: none; }
-.hero .btn-primary:hover { background: #f5b055; }
+.hero .btn-primary { background: var(--accent); color: #fff; text-shadow: none; }
+.hero .btn-primary:hover { background: var(--accent-dark); }
 .hero .field-error {
   display: inline-block;
   padding: .3rem .7rem;
@@ -456,3 +456,6 @@ body::before {
   line-height: 1.45;
   color: var(--ink-soft);
 }
+
+/* Keyboard focus ring stays visible on the dark photo. */
+.site-header :focus-visible, .hero :focus-visible { outline-color: #fff; }
