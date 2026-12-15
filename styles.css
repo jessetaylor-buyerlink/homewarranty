@@ -380,3 +380,43 @@ main {
   .spinner, .checklist li.is-current::before { animation-duration: 2.5s; }
   .progress-bar { transition: none; }
 }
+
+/* ---------- Full-page background photo ---------- */
+
+body { background: #1b2a25; }
+
+/* Fixed photo behind everything, darkened so white text stays readable. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(9, 26, 21, .78) 0%, rgba(9, 26, 21, .62) 55%, rgba(9, 26, 21, .5) 100%),
+    url("images/exterior1.webp") 70% center / cover no-repeat;
+}
+
+.brand { color: #fff; }
+.brand-mark { color: var(--accent); }
+.header-call { border-color: transparent; }
+
+.hero { text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+.hero h1 { color: #fff; }
+.hero .eyebrow { color: #f7c57c; }
+.hero .lede { color: rgba(255, 255, 255, .9); }
+.hero .zip-form label { color: #fff; }
+.hero .zip-row input { border-color: transparent; }
+.hero .zip-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(242, 163, 58, .35); }
+.hero .zip-row input[aria-invalid="true"] { border-color: #ff8a80; }
+.hero .btn-primary { background: var(--accent); color: var(--ink); text-shadow: none; }
+.hero .btn-primary:hover { background: #f5b055; }
+.hero .field-error {
+  display: inline-block;
+  padding: .3rem .7rem;
+  border-radius: 8px;
+  background: #fff;
+  text-shadow: none;
+}
+.hero .field-error[hidden] { display: none; }
+.hero .trust-row { border-top-color: rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .85); }
+.hero .trust-row strong { color: #fff; }
