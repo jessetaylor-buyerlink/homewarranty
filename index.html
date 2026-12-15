@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Home Warranty Plans in Your Area</title>
+  <meta name="description" content="Enter your ZIP code and we'll match you with a top-rated home warranty provider in your area.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3 3 14h4v14h18V14h4L16 3z" fill="currentColor"/>
+        <path d="m11.5 18.5 3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span data-brand>HomeWarranty Match</span>
+    </a>
+    <a class="header-call" data-call-link href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z" fill="currentColor"/></svg>
+      <span data-phone-display></span>
+    </a>
+  </header>
+
+  <main>
+    <!-- STEP 1: ZIP -->
+    <section class="step is-active" id="step-zip" aria-labelledby="zip-title">
+      <div class="hero">
+        <p class="eyebrow">Free · Takes about 30 seconds</p>
+        <h1 id="zip-title" tabindex="-1">Find the best home warranty for your ZIP code</h1>
+        <p class="lede">We compare ratings, prices and coverage from providers in your area, then connect you with the one that fits best.</p>
+
+        <form id="zip-form" class="zip-form" novalidate>
+          <label for="zip">Your ZIP code</label>
+          <div class="zip-row">
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code"
+                   maxlength="5" placeholder="e.g. 90210" aria-describedby="zip-error" required>
+            <button type="submit" class="btn btn-primary">Compare plans</button>
+          </div>
+          <p id="zip-error" class="field-error" role="alert" hidden>Please enter a 5-digit ZIP code.</p>
+        </form>
+
+        <ul class="trust-row">
+          <li><strong>Ratings</strong> from real homeowners</li>
+          <li><strong>Prices</strong> for your area</li>
+          <li><strong>Coverage</strong> side by side</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STEP 2: CHECKING -->
+    <section class="step" id="step-checking" aria-labelledby="checking-title" hidden>
+      <div class="card checking">
+        <div class="spinner" aria-hidden="true"></div>
+        <h1 id="checking-title" tabindex="-1">Checking providers in <span data-zip></span>…</h1>
+        <div class="progress" role="progressbar" aria-label="Comparison progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <ul class="checklist" id="checklist" aria-live="polite">
+          <li>Finding providers that serve your area</li>
+          <li>Comparing customer ratings</li>
+          <li>Comparing monthly prices</li>
+          <li>Reviewing coverage and claim response times</li>
+          <li>Selecting your best match</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STEP 3: MATCH -->
+    <section class="step" id="step-match" aria-labelledby="match-title" hidden>
+      <div class="card match">
+        <p class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Best match found
+        </p>
+        <h1 id="match-title" tabindex="-1">We found your best match for <span data-zip></span></h1>
+        <p class="lede">Call now to get your personalized quote. A specialist is standing by to walk you through your plan options.</p>
+
+        <div class="match-panel">
+          <div class="match-head">
+            <div>
+              <p class="match-label">Your match</p>
+              <p class="match-name" data-match-name></p>
+            </div>
+            <p class="match-rating" data-match-rating></p>
+          </div>
+          <ul class="match-points" data-match-points></ul>
+        </div>
+
+        <a class="btn btn-call" data-call-link href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z" fill="currentColor"/></svg>
+          <span>
+            <span class="btn-call-label">Call for your free quote</span>
+            <span class="btn-call-number" data-phone-display></span>
+          </span>
+        </a>
+        <p class="call-note" data-call-hours></p>
+
+        <button type="button" class="link-btn" id="restart">Check a different ZIP code</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototype — match details and phone number are placeholders.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
